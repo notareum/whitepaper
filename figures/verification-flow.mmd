@@ -1,0 +1,38 @@
+sequenceDiagram
+    participant U as User
+    participant SDK as Notareum SDK
+    participant SC as Smart Contract
+    participant VP as Validator Pool
+    participant V1 as Validator 1
+    participant V2 as Validator 2
+    participant V3 as Validator 3
+    participant GIR as Global Identity Registry
+
+    U->>SDK: Create .nota file
+    SDK->>SDK: Sign with private key
+    U->>SC: Submit for verification + stake NOTA fee
+    SC->>VP: Select validators (stake-weighted)
+    VP->>V1: Assign verification task
+    VP->>V2: Assign verification task
+    VP->>V3: Assign verification task
+
+    par Independent Verification
+        V1->>V1: Verify signature
+        V1->>V1: Check on-chain resource
+        V1->>SC: Submit attestation (VALID)
+    and
+        V2->>V2: Verify signature
+        V2->>V2: Check on-chain resource
+        V2->>SC: Submit attestation (VALID)
+    and
+        V3->>V3: Verify signature
+        V3->>V3: Check on-chain resource
+        V3->>SC: Submit attestation (VALID)
+    end
+
+    SC->>SC: Check quorum (≥67% weighted)
+    SC->>GIR: Register verified resource
+    SC->>V1: Distribute rewards
+    SC->>V2: Distribute rewards
+    SC->>V3: Distribute rewards
+    SC-->>U: Verification confirmed

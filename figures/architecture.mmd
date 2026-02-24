@@ -1,0 +1,38 @@
+flowchart TD
+    subgraph users ["Users & Applications"]
+        wallets["Wallets"]
+        exchanges["Exchanges"]
+        dapps["dApps"]
+    end
+
+    subgraph protocol ["Notareum Protocol Layer"]
+        nota[".nota File Format\n(Universal Transfer Interface)"]
+        sdk["SDK Layer\n(JS, Python, Rust, Go, Swift, Kotlin)"]
+        engine["Verification Engine"]
+        registry["Global Identity\nRegistry"]
+    end
+
+    subgraph consensus ["Consensus Layer"]
+        validators["Validator Network\n(Staked Nodes)"]
+        governance["Governance\n(veNOTA Voting)"]
+        disputes["Dispute\nResolution"]
+    end
+
+    subgraph chains ["Blockchain Networks"]
+        evm["EVM Chains\n(ETH, Polygon, Arbitrum)"]
+        bitcoin["Bitcoin"]
+        solana["Solana"]
+        cosmos["Cosmos\nEcosystem"]
+    end
+
+    wallets -->|"create/import"| nota
+    exchanges -->|"verify deposits"| nota
+    dapps -->|"contract refs"| nota
+    nota -->|"parse/sign"| sdk
+    sdk -->|"submit"| engine
+    engine -->|"assign"| validators
+    validators -->|"attest"| engine
+    engine -->|"register"| registry
+    governance -->|"parameters"| engine
+    disputes -->|"resolve"| validators
+    engine -->|"on-chain proofs"| chains

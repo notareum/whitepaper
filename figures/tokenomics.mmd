@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph supply ["Token Supply Dynamics"]
+        direction TB
+        mint["Goal-Oriented\nMinting"]
+        burn["Multi-Faceted\nBurning"]
+        lock["Governance\nLocking (veNOTA)"]
+    end
+
+    subgraph sources ["Burn Sources"]
+        fees["Protocol Fee\nBurn (10-50%)"]
+        slash["Slashing\nBurns"]
+        alias["Alias Registration\nBurns"]
+    end
+
+    subgraph kpis ["Minting KPIs"]
+        verified["Verified Resources\n(35%)"]
+        validators["Active Validators\n(25%)"]
+        integrations["SDK Integrations\n(20%)"]
+        volume["Transaction Volume\n(15%)"]
+        gov["Governance\nParticipation (5%)"]
+    end
+
+    kpis -->|"achievement\nscore"| mint
+    mint -->|"adaptive\nemission"| supply
+    sources --> burn
+    burn -->|"deflationary\npressure"| supply
+    lock -->|"reduced\ncirculating"| supply
