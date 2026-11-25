@@ -60,7 +60,7 @@
 % ── Header/Footer ──
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textit{Notareum Protocol --- Whitepaper v1.0}}
+\fancyhead[L]{\small\textit{Notareum Protocol --- Whitepaper v1.1}}
 \fancyhead[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -83,7 +83,7 @@ Blockchain Resource Sharing}
 {\small\texttt{research@notareum.com}}
 
 \vspace{8pt}
-{\small Version 1.0 --- February 2026}
+{\small Version 1.1 --- November 2026}
 
 \vspace{4pt}
 {\small\textit{Working Paper --- Subject to Revision}}
@@ -92,7 +92,7 @@ Blockchain Resource Sharing}
 \hrule
 \vspace{6pt}
 \begin{abstract}
-\noindent The proliferation of blockchain ecosystems has produced a fragmented landscape where users, institutions, and applications exchange on-chain resources through non-standardized, error-prone copy-paste operations. This absence of a unified, verifiable sharing protocol undermines interoperability, increases user risk, and obstructs mainstream Web3 adoption. The \textbf{Notareum Protocol} introduces a novel open standard for a \textbf{Universal Transfer Interface (UTI)} based on the \texttt{.nota} file format: a portable, cryptographically verifiable container for blockchain resources including wallet addresses, smart contracts, transaction hashes, NFTs, and IPFS content identifiers. A decentralized verification engine enables community-driven validation through staking and slashing mechanisms governed by the native \textbf{\$NOTA} token. Verified resources carry optional human-readable identifiers, mirroring the reliability of traditional banking account confirmation systems. SDKs enable seamless integration across custodial and non-custodial wallets, exchanges, and decentralized applications. We present the protocol's formal specification, cryptoeconomic model, verification consensus mechanism, and a goal-oriented token distribution framework with adaptive minting and burning dynamics. The Notareum Protocol establishes a cryptographically anchored trust layer for resource exchange in decentralized networks, reducing operational friction, human error, and fraud in Web3 communication.
+\noindent The proliferation of blockchain ecosystems has produced a fragmented landscape where users, institutions, and applications exchange on-chain resources through non-standardized, error-prone copy-paste operations. This absence of a unified, verifiable sharing protocol undermines interoperability, increases user risk, and obstructs mainstream Web3 adoption. The \textbf{Notareum Protocol} introduces an open standard for a \textbf{Universal Transfer Interface (UTI)} based on the \texttt{.nota} file format: a portable, cryptographically verifiable container for blockchain resources including wallet addresses, smart contracts, transaction hashes, NFTs, and IPFS content identifiers. A \texttt{.nota} file is a structured binary container, modeled on the architecture of PDF, that carries a JSON content layer. A file is created by minting it: the mint transaction passes the content through an on-chain \textbf{Conformance Gate} that admits only content which is well-formed, authentically signed, and free of a defined class of deceptive constructions, so that every \texttt{.nota} file is recorded in the registry from the moment it exists. Any recipient can then verify a file against the registry. An issuer may additionally seek \textbf{social verification}: a decentralized verification engine in which staked validators reach consensus on the file, secured by staking and slashing mechanisms governed by the native \textbf{\$NOTA} token. Verified resources carry optional human-readable identifiers, mirroring the reliability of traditional banking account confirmation systems. SDKs enable integration across custodial and non-custodial wallets, exchanges, and decentralized applications. We present the file format, the minting and verification mechanisms, the cryptoeconomic model, and a goal-oriented token distribution framework with adaptive emission and burning dynamics.
 \end{abstract}
 \vspace{6pt}
 \noindent\textbf{Keywords:} blockchain verification, decentralized identity, portable file format, cryptoeconomic protocol, validator staking, Web3 interoperability, universal transfer interface
@@ -124,14 +124,14 @@ The Notareum Protocol envisions a future where blockchain resources are exchange
 
 Formally, the Notareum system is represented as a tuple:
 \begin{equation}
-    \mathcal{N} = (U, V, F, \Sigma, \Gamma)
+    \mathcal{N} = (U, V, F, G, \Sigma, \Gamma)
 \end{equation}
-where $U$ denotes users submitting \texttt{.nota} resources, $V$ the validator set, $F: U \rightarrow R$ the mapping from users to resources, $\Sigma$ the signature set, and $\Gamma$ the governance and slashing ruleset.
+where $U$ denotes issuers minting \texttt{.nota} files, $V$ the validator set, $F: U \rightarrow R$ the mapping from issuers to the resources their files describe, $G$ the Conformance Gate (a predicate that every file satisfies), $\Sigma$ the signature set, and $\Gamma$ the governance and slashing ruleset.
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/architecture.png}
-    \caption{Notareum Protocol architecture. Users interact through the SDK layer, which interfaces with the Verification Engine and Validator Network. On-chain proofs are anchored across multiple blockchain networks.}
+    \includegraphics[width=0.62\textwidth]{figures/architecture.png}
+    \caption{Notareum Protocol architecture. Users interact through the SDK layer. Every file is minted through the Conformance Gate into the Global Identity Registry; the Verification Engine and Validator Network then attest to registered files, checking the underlying resources on their own chains.}
     \label{fig:architecture}
 \end{figure*}
 
@@ -140,12 +140,24 @@ where $U$ denotes users submitting \texttt{.nota} resources, $V$ the validator s
 This paper makes the following contributions:
 
 \begin{enumerate}[nosep]
-    \item A formal specification of the \texttt{.nota} file format as a Universal Transfer Interface for blockchain resources (Section~\ref{sec:nota}).
-    \item A decentralized verification engine with staking-based consensus and Byzantine fault tolerance analysis (Section~\ref{sec:verification}).
-    \item A goal-oriented token distribution model with adaptive minting and multi-faceted burning mechanics (Section~\ref{sec:tokenomics}).
+    \item A specification of the \texttt{.nota} file format as a structured, unambiguous container for blockchain resources (Section~\ref{sec:nota}).
+    \item A minting mechanism in which an on-chain Conformance Gate admits content, so that every file is registered at creation (Section~\ref{sec:mint}).
+    \item Social verification: a decentralized verification engine with staking-based consensus and Byzantine fault tolerance analysis (Section~\ref{sec:verification}).
+    \item A goal-oriented token distribution model with adaptive emission and multi-faceted burning mechanics (Section~\ref{sec:tokenomics}).
     \item Comprehensive SDK and integration architecture for ecosystem adoption (Section~\ref{sec:sdk}).
     \item Security analysis, risk assessment, and competitive positioning (Section~\ref{sec:security}).
 \end{enumerate}
+
+\subsection{Changes in Version 1.1}
+
+Version 1.1 revises the protocol's workflow in two respects:
+
+\begin{enumerate}[nosep]
+    \item The file format is a structured binary container rather than a bare JSON document. JSON remains the content layer (Section~\ref{sec:nota}).
+    \item A file is created by a mint transaction that passes its content through an on-chain Conformance Gate. Registration is no longer a separate, optional step (Section~\ref{sec:mint}).
+\end{enumerate}
+
+Verification consequently has two stages. \textit{Registry verification} is automatic and applies to every file: the content passed the gate, and anyone can confirm the file against the registry. Verification by the engine's staked validators, the only kind in version 1.0, becomes the optional second stage and is called \textit{social verification} (Section~\ref{sec:verification}). Its levels, the validator tiers, and the token economics of version 1.0 are unchanged.
 
 % ══════════════════════════════════════════════════════
 \section{The \texttt{.nota} File Format}
@@ -153,60 +165,136 @@ This paper makes the following contributions:
 
 \subsection{Design Principles}
 
-The \texttt{.nota} format adheres to five core principles:
+The \texttt{.nota} format adheres to six core principles:
 
 \begin{enumerate}[nosep]
     \item \textbf{Chain Agnostic:} Support for all major blockchain networks including EVM-compatible chains, Bitcoin, Solana, Cosmos ecosystem, and Layer 2 solutions.
-    \item \textbf{Human Readable:} JSON-based structure that is both machine-parseable and human-inspectable.
-    \item \textbf{Cryptographically Verifiable:} Digital signatures prove ownership and authenticity of contained resources.
-    \item \textbf{Extensible:} Schema versioning and optional fields allow future enhancements without breaking backward compatibility.
-    \item \textbf{Lightweight:} Minimal file size (1--2~KB typical) enables sharing via messaging apps, email, QR codes, and NFC.
+    \item \textbf{Inspectable:} The content of a file is JSON, stored uncompressed and unencrypted, so it is machine-parseable and readable by a person.
+    \item \textbf{Cryptographically Verifiable:} The issuer's signature covers the entire content of the file.
+    \item \textbf{Registered by Construction:} A file is created by the transaction that records it on-chain. There is no unregistered \texttt{.nota} file.
+    \item \textbf{Inert and Unambiguous:} A file contains no active content and has exactly one valid byte representation.
+    \item \textbf{Extensible and Lightweight:} Versioned object types allow future enhancements. A typical file is under 2~KB, and any file can be shared by reference.
 \end{enumerate}
 
-\subsection{File Structure}
+\subsection{From a JSON Document to a File Type}
 
-A \texttt{.nota} file is a JSON-LD-like document with the following primary components:
+Version 1.0 defined a \texttt{.nota} file as a JSON document. That design has four structural weaknesses. Nothing identifies the file as a \texttt{.nota} file other than its extension. The signed resource and the unsigned verification status share one object, so the status can be edited without invalidating the signature. The signature covers only part of the document. And there is nowhere to add the proofs a file accumulates over its life without rewriting bytes that were signed.
 
-\begin{lstlisting}[caption={\texttt{.nota} file schema (v1.0)}]
+PDF addressed the same class of problems for documents \cite{iso32000}: a magic header that identifies the type, typed and numbered objects, a cross-reference table for random access, and incremental updates that append new state without touching what was signed. Version 1.1 adopts that architecture.
+
+It does not adopt PDF's syntax or feature set. PDF's text-based grammar admits more than one reading of the same bytes, and that ambiguity underlies the published signature-spoofing and shadow attacks against signed PDFs \cite{mladenov2019, mainka2021}. PDF also embeds scripts, external references, and arbitrary files. A \texttt{.nota} file has a strict binary framing, a fixed set of object types, and no active content.
+
+\subsection{Container Structure}
+
+A file is a 16-byte header followed by one or more \textit{revisions}. Each revision is a run of objects, a cross-reference table, and a fixed 64-byte trailer.
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={\texttt{.nota} container layout (v1.1)}]
++------------------------------------------+
+| Header    magic, version, CRC     16 B   |
++------------------------------------------+
+| Revision 0: minted body (immutable)      |
+|   CONT #1  content layer (JSON)          |
+|   META #2  metadata (JSON, optional)     |
+|   SIGN #3  issuer signature              |
+|   RCPT #4  registry receipt              |
+|   XREF #5  cross-reference table         |
+|   Trailer  offsets, digest        64 B   |
++------------------------------------------+
+| Revision 1..n: annexes (append-only)     |
+|   STAT     registry status snapshot      |
+|   XREF, Trailer                          |
++------------------------------------------+
+\end{lstlisting}
+\end{minipage}
+\vspace{4pt}
+
+The header opens with the magic number \texttt{89 4E 4F 54 41 0D 0A 1A 0A}, following the design of the PNG signature \cite{boutell1997}: a non-ASCII first byte, the letters \texttt{NOTA}, and line-ending bytes that expose a file damaged by text-mode transfer. The media type is \texttt{application/vnd.notareum.nota}.
+
+Every object is framed identically: a four-letter type, an object number, a payload length, the payload, and a CRC-32. Object numbers strictly increase and are never reused.
+
+\begin{table}[H]
+\centering
+\caption{Object types in a \texttt{.nota} container.}
+\label{tab:object-types}
+\small
+\begin{tabularx}{\columnwidth}{llX}
+\toprule
+\textbf{Type} & \textbf{Rev.} & \textbf{Contents} \\
+\midrule
+\texttt{CONT} & 0 & Content layer: the signed statement (JSON) \\
+\texttt{META} & 0 & Optional type-specific metadata (JSON) \\
+\texttt{SIGN} & 0 & Issuer signature over the content \\
+\texttt{RCPT} & 0 & Registry receipt locating the mint \\
+\texttt{STAT} & $\geq 1$ & Cached registry status snapshot \\
+\texttt{XREF} & all & Cross-reference table of the revision \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The trailer records the offset of the revision's cross-reference table, the offset of the previous trailer, the file length, and a Keccak-256 digest of every preceding byte. A reader starts from the final trailer and walks back to revision~0, exactly as a PDF reader does.
+
+\textbf{Revision 0} is the minted body. Every byte of it is determined by the mint transaction (Section~\ref{sec:mint}), so two implementations building the file for the same mint produce identical bytes. A container without a receipt is not a \texttt{.nota} file.
+
+\textbf{Annexes} append state produced after minting, such as a social verification result. They cannot contain content, signature, or receipt objects, and cannot redefine an earlier object. An annex is a cached snapshot for offline display, never a proof.
+
+Parsing is strict. A reader rejects a file if any checksum fails, any byte belongs to no structure, any object is out of order or of an unknown critical type, or any JSON payload is not in canonical form \cite{rundgren2020}. There is no lenient mode.
+
+\subsection{Content Layer}
+
+The content layer is a JSON object stating what the issuer signed and the registry accepted:
+
+\begin{lstlisting}[caption={\texttt{.nota} content layer (v1.1)}]
 {
-  "version": "1.0",
+  "version": "1.1",
   "type": "address|contract|transaction
            |ipfs|nft|metadata",
   "chain": {
     "name": "ethereum|bitcoin|solana|...",
     "chainId": 1,
-    "network": "mainnet|testnet"
+    "network": "mainnet|testnet|devnet"
   },
   "resource": {
-    "identifier": "0x...|bc1...|ipfs://...",
+    "identifier": "0x...|bc1...|bafy...",
     "name": "Human readable name",
     "alias": "user.nota",
-    "description": "Optional description",
-    "metadata": {}
-  },
-  "verification": {
-    "status": "verified|pending|unverified
-               |disputed|revoked",
-    "level": "basic|enhanced|institutional",
-    "validators": [],
-    "proofHash": "0x..."
-  },
-  "signature": {
-    "algorithm": "ECDSA|EdDSA",
-    "curve": "secp256k1|ed25519",
-    "address": "0x...",
-    "message": "...",
-    "signature": "0x...",
-    "timestamp": 1234567890
+    "description": "Optional description"
   },
   "issuer": {
-    "address": "0x...",
+    "account": "0x...",
     "name": "Entity name",
-    "verified": true,
     "entityType": "individual|organization"
-  }
+  },
+  "metadataHash": "0x...",
+  "supersedes": "0x...",
+  "issuedAt": 1795564800,
+  "expiresAt": 0
 }
 \end{lstlisting}
+
+Relative to version 1.0, the verification block and the self-asserted \texttt{issuer.verified} flag are gone: status is read from the registry, not from the file. Metadata moves to its own object and is bound to the content by \texttt{metadataHash}. The \texttt{supersedes} field links a file to the one it replaces, since minted content is immutable and a correction is a new file.
+
+\subsection{Signature and File Identity}
+
+The content layer is hashed and signed as EIP-712 typed data \cite{eip712}. The JSON object is the typed message itself, so the hash is computed over typed values and no JSON parser takes part in deciding a file's identity:
+
+\begin{equation}
+    \mathit{notaId} = H\big(\texttt{0x1901} \,\|\, D \,\|\, \mathrm{hashStruct}(c)\big)
+\end{equation}
+where $H$ is Keccak-256, $c$ is the content layer, and $D$ is the domain separator naming the registry contract and its chain. The $\mathit{notaId}$ is the file's identity in the registry, and because $D$ names one registry deployment, a signed request cannot be replayed against another.
+
+File authenticity follows:
+
+\begin{equation}
+    \text{verify}(f) =
+    \begin{cases}
+        1 & \text{if } \text{Sig}^{-1}(\sigma, \mathit{notaId}) = \mathit{pk}_{\text{issuer}} \\
+        0 & \text{otherwise}
+    \end{cases}
+\end{equation}
+where $\sigma$ is the signature in the \texttt{SIGN} object. Contract accounts sign through ERC-1271. Unlike the opaque string signed in version 1.0, an EIP-712 request shows the issuer the type, chain, identifier, and name being signed.
+
+Two identifiers are kept distinct. The $\mathit{notaId}$ identifies one file. The $\mathit{resourceId}$, a hash of the resource type, chain ID, and identifier, identifies the resource a file describes. Several files may describe one resource.
 
 \subsection{Resource Types}
 
@@ -231,59 +319,118 @@ Metadata & Arbitrary structured data: DID documents, attestations, credentials \
 \end{tabularx}
 \end{table}
 
-\subsection{Verification Levels}
+\subsection{What a Reader May Conclude}
 
-Each \texttt{.nota} file carries a verification status determined by the Verification Engine (see Figure~\ref{fig:verification-states}):
+Offline, a reader can establish that a file is well-formed, internally consistent, and signed by its issuer. It cannot establish that the file was minted, since a receipt can be fabricated, and a file can name any contract as its registry. Readers therefore follow two rules. They query only registry deployments on their own pinned list, never an address taken from the file. And they present a file as \textit{not confirmed} until that query succeeds, whatever its annexes say.
 
-\begin{figure}[H]
+% ══════════════════════════════════════════════════════
+\section{Minting and the Conformance Gate}
+\label{sec:mint}
+
+In version 1.0, creating a file and registering it were separate steps, and conformance to the format was enforced by whichever software produced the file. Version 1.1 routes creation through the registry. A file comes into existence through a \textit{mint} transaction, and the transaction succeeds only if the content passes the \textbf{Conformance Gate}, an on-chain validator invoked by the registry. In this paper, minting a file means creating its registry record; the emission of NOTA tokens is discussed separately in Section~\ref{sec:tokenomics}.
+
+\subsection{Mint Flow}
+
+\begin{enumerate}[nosep]
+    \item The SDK composes the content layer and optional metadata.
+    \item The SDK calls the gate's check function off-chain. Non-conforming content is reported at no cost, before anything is signed.
+    \item The issuer signs the content. The digest is the $\mathit{notaId}$.
+    \item The issuer, or a relayer, submits the mint transaction.
+    \item The registry invokes the gate. On failure the transaction reverts and no file exists.
+    \item On success the registry writes the record with status \textit{Registered} and emits an event carrying the content, metadata, and signature.
+    \item Once the transaction is final, the SDK writes the container, with a receipt built from the event.
+\end{enumerate}
+
+Figure~\ref{fig:verification-flow} shows this flow together with the optional social verification that may follow.
+
+\subsection{The Gate as a Predicate}
+
+Let $c$ be the content layer, $m$ the metadata, and $\sigma$ the signature. A file $f$ belongs to the set $\mathcal{F}$ of \texttt{.nota} files if and only if the gate accepted it:
+
+\begin{equation}
+    f \in \mathcal{F} \iff G(c, m, \sigma) = \bigwedge_{i} g_i(c, m, \sigma) = 1
+\end{equation}
+
+Each $g_i$ is deterministic and evaluated on-chain in the mint transaction. Readers apply the same content rules when parsing, so a hand-built file with a fabricated receipt cannot deliver content the gate would have refused.
+
+\begin{table}[H]
+\centering
+\caption{Conformance Gate rule groups.}
+\label{tab:gate-rules}
+\small
+\begin{tabularx}{\columnwidth}{lX}
+\toprule
+\textbf{Group} & \textbf{Requirement} \\
+\midrule
+Envelope & Supported version, registered resource type, well-formed chain fields \\
+Grammar & Byte limits; identifier grammar per type and chain, including address checksums; lowercase ASCII aliases \\
+Text safety & Well-formed UTF-8; no control, bidirectional, invisible, or private-use characters \\
+Display & No links and no address-like strings inside names or descriptions \\
+Metadata & Hash binding to the content; size limit; structural scan \\
+Authenticity & Issuer signature over the content; bounded signing window \\
+Registry & Unique file; orderly succession; alias availability; denylist \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The text-safety rules target a specific class of deception. A right-to-left override can make an address render with its characters reordered, and an invisible character can make two different names look identical \cite{boucher2023}. The display rule removes the simplest substitution of all: a file whose identifier is one address and whose name displays another.
+
+\subsection{Control Proof}
+
+A valid signature shows that the issuer signed the content. Whether the issuer controls the \textit{resource} is a separate question, and the gate records its answer. When a file of type address names the very account that signed it, control is established on-chain and recorded as \textit{self}. In every other case (a contract, an NFT, a transaction, a multisig on another chain, any non-EVM resource) the record says \textit{claimed}: the issuer asserts an association that nothing on-chain establishes. Establishing it is the work of validators.
+
+\subsection{What the Gate Cannot Decide}
+
+A contract can decide whether bytes obey a rule. It cannot decide whether a statement is true, or whether an address belongs to a fraudster. Passing the gate means the content is well-formed, inert, authentically signed, and not on the denylist. It does not mean the content is correct. The existence of the resource on its chain, control of a claimed resource, impersonation, and the safety of the resource itself are delegated to validators (Section~\ref{sec:verification}) and to bonded content reports, which revoke a file and may add its resource or issuer to the denylist.
+
+This is the reason \textit{Registered} and \textit{Socially verified} are distinct states. Registered is what a contract can vouch for. Socially verified is what staked validators vouch for. The denylist is reactive, so a newly created scam address passes the gate; the protocol's defense is the distinction readers are required to draw between the two states.
+
+\subsection{Consequences of Minting at Creation}
+
+\textbf{Reconstruction.} The mint event carries everything in revision~0. Given a $\mathit{notaId}$, any party can rebuild the file byte for byte from the chain. A file can therefore be shared as a short reference (\texttt{nota:<chain>/<notaId>} or \texttt{nota:<alias>}) where bytes are inconvenient, and a lost file can be recovered.
+
+\textbf{Relayed minting.} The issuer is authenticated by signature, not as the transaction sender, so any account can submit and pay for the mint. Wallets and integrators may sponsor minting so that creating a file costs the issuer nothing. A relayer cannot alter the content or the issuer.
+
+\textbf{Open claims.} Anyone may mint a file about any resource. A competing claim blocks no one; it is another registered file that has not been socially verified. At most one file per resource is \textit{canonical}: the one that has been socially verified. This removes the first-come ownership of resource records that version 1.0's registration allowed.
+
+\textbf{Public content.} Minting publishes the content and metadata on-chain permanently. A \texttt{.nota} file is not a place for personal data or confidential terms.
+
+\textbf{Cost.} Creating a file now requires a transaction. Gate cost is linear in content size, and the registry is intended for deployment where minting a typical file is cheap enough to sponsor. The protocol's own mint fee is zero initially (Section~\ref{sec:tokenomics}).
+
+% ══════════════════════════════════════════════════════
+\section{Social Verification: The Verification Engine}
+\label{sec:verification}
+
+Minting gives every file registry verification: a contract has checked its content, and anyone can confirm the file against the registry. \textit{Social verification} is the optional second stage, performed by the Verification Engine. It is social in that the judgment comes from a quorum of independent, accountable participants and not from a rule a contract can evaluate. The engine constitutes the core security and trust infrastructure of the protocol. Every file it considers is already registered and has passed the Conformance Gate; its decentralized network of staked validators collectively attests to what the gate cannot decide (Figure~\ref{fig:verification-flow}).
+
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=\columnwidth]{figures/verification-states.png}
-    \caption{Lifecycle state diagram for \texttt{.nota} resource verification.}
+    \includegraphics[width=\textwidth]{figures/verification-flow.png}
+    \caption{File lifecycle sequence. The issuer signs the content and mints it through the Conformance Gate, which creates the registry record and the file. Social verification is optional and follows: validators independently check the file and submit attestations, and consensus marks it socially verified and canonical for its resource.}
+    \label{fig:verification-flow}
+\end{figure*}
+
+\subsection{File Status}
+
+Each file has a status in the registry (Figure~\ref{fig:verification-states}):
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.92\columnwidth]{figures/verification-states.png}
+    \caption{Lifecycle state diagram for a \texttt{.nota} file.}
     \label{fig:verification-states}
 \end{figure}
 
 \begin{itemize}[nosep]
-    \item \textbf{Unverified:} Valid signature but no validator consensus.
-    \item \textbf{Pending:} Verification request submitted, awaiting consensus.
-    \item \textbf{Verified:} Consensus reached; resource registered in Global Identity Registry.
-    \item \textbf{Disputed:} Conflicting claims under governance review.
-    \item \textbf{Revoked:} Previously verified but revoked by owner or governance.
+    \item \textbf{Registered:} Minted. Passed the Conformance Gate; not socially verified.
+    \item \textbf{Pending:} A social verification request is open.
+    \item \textbf{Socially verified:} Validator consensus reached. The file is canonical for its resource.
+    \item \textbf{Disputed:} A content report is open against the file.
+    \item \textbf{Revoked:} Revoked by the issuer or by an upheld report.
+    \item \textbf{Superseded:} Replaced by a successor from the same issuer.
 \end{itemize}
 
-\subsection{Signature Scheme}
-
-All \texttt{.nota} files include a cryptographic signature proving ownership:
-
-\begin{enumerate}[nosep]
-    \item The resource owner generates a deterministic message from file contents.
-    \item The message is signed using the private key corresponding to the resource.
-    \item The signature, signing address, and timestamp are embedded in the file.
-    \item Verifiers reconstruct the message and validate the signature on-chain or off-chain.
-\end{enumerate}
-
-File integrity verification follows:
-
-\begin{equation}
-    \text{verify}(f) =
-    \begin{cases}
-        1 & \text{if } \text{Sig}^{-1}(\sigma, H(f_{\text{data}})) = pk \\
-        0 & \text{otherwise}
-    \end{cases}
-\end{equation}
-where $\sigma$ is the embedded signature, $H$ is SHA-256, and $pk$ is the claimed public key.
-
-% ══════════════════════════════════════════════════════
-\section{The Verification Engine}
-\label{sec:verification}
-
-The Verification Engine constitutes the core security and trust infrastructure of the protocol. It operates through a decentralized network of staked validators who collectively attest to resource authenticity (Figure~\ref{fig:verification-flow}).
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/verification-flow.png}
-    \caption{Verification workflow sequence. Users submit signed \texttt{.nota} files; validators independently verify and submit attestations; consensus triggers registration in the Global Identity Registry and reward distribution.}
-    \label{fig:verification-flow}
-\end{figure*}
+There is no status for an unminted file. Content reports, revocation, and succession apply to registered files as well as socially verified ones; the figure shows the latter paths.
 
 \subsection{Validator Requirements and Tiers}
 
@@ -294,6 +441,7 @@ To participate as a validator, entities must stake a minimum amount of NOTA toke
 \caption{Validator tiers and requirements.}
 \label{tab:validator-tiers}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \toprule
 \textbf{Tier} & \textbf{Min Stake} & \textbf{Max/Day} & \textbf{Slash} & \textbf{Mult.} \\
@@ -315,6 +463,8 @@ Multiple validators must independently verify each submission. The required vali
     \item High-value verifications: 7 validator minimum
     \item Critical infrastructure: 15 validator minimum
 \end{itemize}
+
+Validators reconstruct the file from its mint event and approve only if the checks delegated by the gate hold: the resource exists on its chain; the issuer controls it, where the gate recorded control as claimed; the name does not impersonate another entity; and the resource is not known to be malicious. A resource has at most one verified issuer at a time. A second issuer who believes the canonical file is wrong challenges it through a content report, not a competing request.
 
 Verification consensus is modeled as a binary classifier $C(v_i, n_j) \in \{0, 1\}$, where $C = 1$ denotes valid verification by validator $v_i$ for resource $n_j$. Consensus is reached when:
 
@@ -381,6 +531,8 @@ If a verification dispute arises:
 
 Bond amounts scale with dispute severity. Successful disputes return bonds plus rewards; failed disputes result in bond burning, discouraging spam.
 
+Version 1.1 distinguishes two kinds of challenge. A \textit{validator dispute} alleges misconduct by a validator and can end in slashing. A \textit{content report} challenges a file: any party posting a bond may report a registered or verified file as non-conforming, falsely claimed, impersonating, or malicious. An upheld report revokes the file, may add its resource or issuer to the denylist, and is evidence in any subsequent dispute against the validators who approved it.
+
 % ══════════════════════════════════════════════════════
 \section{Token Economics}
 \label{sec:tokenomics}
@@ -406,7 +558,7 @@ The \$NOTA token serves as the multi-functional utility token powering every asp
 \midrule
 Governance & Parameter voting via vote-escrowed veNOTA \\
 Staking & Validator commitment and economic security \\
-Payments & Verification fees, alias registration, dispute bonds \\
+Payments & Social verification fees, alias registration, dispute and report bonds \\
 Features & Tiered access via staking or subscription \\
 \bottomrule
 \end{tabularx}
@@ -425,6 +577,8 @@ Users pay NOTA to submit resources for verification following a hybrid model. Le
 \end{equation}
 where $\varphi \in [0, 1]$ is a governance-adjustable protocol service fee, typically set to 0 during early adoption and increased as the network matures.
 
+File minting carries its own fee $\mu$, separate from verification. It is zero initially and governance-adjustable within a fixed cap, on the same reasoning: creating a file is the action the protocol most needs to keep free of friction, and transaction cost already prices registry spam.
+
 \subsubsection{Feature Access}
 
 Users stake NOTA to unlock tiered features:
@@ -434,6 +588,8 @@ Users stake NOTA to unlock tiered features:
     \item \textbf{Professional} (10K NOTA): Batch operations, advanced API, priority support
     \item \textbf{Enterprise} (100K NOTA): White-label solutions, dedicated validators, SLA guarantees
 \end{itemize}
+
+In version 1.1 minting itself is permissionless. These tiers govern SDK and service features, not the ability to create a file.
 
 Time-weighted benefits: a user staking amount $S$ for duration $D$ receives effective access level $A = S \times (1 + \alpha D)$, where $\alpha$ is the time-bonus coefficient.
 
@@ -446,26 +602,27 @@ Initial supply: 1,000,000,000 NOTA. Allocation framework with vesting schedules:
 \caption{Token allocation and vesting schedule.}
 \label{tab:allocation}
 \small
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}lr>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Category} & \textbf{\%} & \textbf{Cliff} & \textbf{Vest} & \textbf{TGE} \\
+\textbf{Category} & \textbf{\%} & \textbf{Terms} \\
 \midrule
-Team \& Contributors & 18 & 12 mo & 48 mo & 0\% \\
-Foundation & 20 & 12 mo & 48 mo & 0\% \\
-Advisors & 5 & 6 mo & 36 mo & 0\% \\
-Private Sale & 25 & 3 mo & 24 mo & 10\% \\
-Public Sale & 8 & 0 & 6 mo & 50\% \\
-Validator Incentives & 15 & 12 mo & 48 mo & 0\% \\
-Ecosystem Grants & 12 & 0 & 48 mo & --- \\
-Community \& Adoption & 12 & 0 & 36 mo & 5\% \\
-Treasury Reserve & 5 & --- & Gov. & 0\% \\
+Community \& Users & 35 & Airdrop, usage rewards, retroactive funding \\
+Validator Rewards & 20 & Paid out over 10 years for attestation work \\
+Team & 15 & 4-year vest, 1-year cliff \\
+Ecosystem Grants & 12 & Integration incentives, retroactive public goods funding \\
+Investors & 10 & 3-year vest, 6-month cliff \\
+Treasury & 8 & Governance-controlled \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-Note: Ecosystem Grants total exceeds 100\% by combining integration grants (6\%) and retroactive public goods funding (6\%) within the 12\% allocation, following models proven by Optimism's retroPGF \cite{optimism2023}.
+Team and investor allocations vest linearly after their cliffs. The community, validator, and ecosystem allocations have no static schedule: they are distributed over time with protocol activity, under the model of Section~\ref{sec:goal-distribution}.
+
+Note: The Ecosystem Grants allocation combines integration grants (6\%) and retroactive public goods funding (6\%), following models proven by Optimism's retroPGF \cite{optimism2023}.
 
 \subsection{Goal-Oriented Distribution Model}
+\label{sec:goal-distribution}
 
 Traditional token distributions follow fixed schedules regardless of protocol performance. We propose an adaptive, goal-oriented mechanism where token emissions correlate with measurable protocol objectives.
 
@@ -501,7 +658,7 @@ We prioritize five KPIs with importance weights:
 \centering
 \caption{KPI weights for goal-oriented distribution.}
 \small
-\begin{tabular}{lrl}
+\begin{tabularx}{\columnwidth}{Xrl}
 \toprule
 \textbf{KPI} & \textbf{Weight} & \textbf{Rationale} \\
 \midrule
@@ -511,7 +668,7 @@ SDK Integrations & 0.20 & Ecosystem reach \\
 Transaction Volume & 0.15 & Economic significance \\
 Governance Participation & 0.05 & Community health \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 The composite distance function:
@@ -560,7 +717,7 @@ With $p_{\text{burn}} > 0$ and $\mathbb{E}[L_t] \geq \mathbb{E}[U_t]$, the expec
 
 \subsection{Wallet Address Sharing}
 
-The primary use case replaces copy-paste address transmission with verifiable \texttt{.nota} exchange. User~A exports a \texttt{.nota} file; User~B's wallet parses, verifies the signature and chain ID via SDK, and displays ``\textit{Verified: Notareum Labs Treasury (ETH)}'' before transaction execution.
+The primary use case replaces copy-paste address transmission with verifiable \texttt{.nota} exchange. User~A's wallet mints a \texttt{.nota} file for a receive address; because the address itself signs the content, the gate records control as self-established. User~B's wallet parses the container, confirms the record against the registry, and displays ``\textit{Socially verified: Notareum Labs Treasury (ETH)}'' before transaction execution.
 
 \textbf{Trust Model.} Let $P_{\text{err}}$ denote the probability of sending funds to an incorrect address. Traditionally:
 \[
@@ -571,7 +728,7 @@ After \texttt{.nota} integration:
 \begin{equation}
     P_{\text{err}}^{\text{nota}} = (1 - V_t) \times P_{\text{spoof}}
 \end{equation}
-where $V_t$ is the validator trust coefficient ($0 \leq V_t \leq 1$). At $V_t = 0.98$, error probability reduces by over 98\% relative to legacy modes.
+where $V_t$ is the trust coefficient of the file ($0 \leq V_t \leq 1$). Input error disappears because nothing is retyped and the container detects corruption. The value of $V_t$ depends on what the recipient's reader has established. For a registered file whose control is only claimed, $V_t$ is low: the file is well-formed and signed, and anyone could have minted it. For a registered address file with self-established control, substitution requires the recipient to accept a different, equally self-signed file. For a socially verified file, at $V_t = 0.98$, error probability reduces by over 98\% relative to legacy modes.
 
 \subsection{Smart Contract Invocation}
 
@@ -583,7 +740,7 @@ Each NFT \texttt{.nota} file contains token ID, chain ID, and provenance data. P
 \begin{equation}
     C_v = 1 - e^{-\alpha L_p}
 \end{equation}
-where $\alpha$ is the validator accuracy coefficient and $L_p$ the provenance chain length. For $\alpha = 0.9$ and $L_p = 4$: $C_v = 0.982$, yielding approximately 98\% authenticity confidence.
+where $\alpha$ is the validator accuracy coefficient and $L_p$ the provenance chain length. For $\alpha = 0.9$ and $L_p = 4$: $C_v = 0.973$, yielding approximately 97\% authenticity confidence.
 
 \subsection{Institutional Verification}
 
@@ -591,7 +748,7 @@ Corporate entities register official \texttt{.nota} resources (treasury wallets,
 
 \subsection{Payment Requests}
 
-Merchants create transaction request \texttt{.nota} files specifying amount, token, and recipient. The customer's wallet displays verification status (verified merchant shown with a trust badge), the customer reviews and approves, and a receipt is exported as a \texttt{.nota} file for record-keeping.
+Merchants create transaction request \texttt{.nota} files specifying amount, token, and recipient. The customer's wallet displays verification status (verified merchant shown with a trust badge), the customer reviews and approves, and a receipt is minted as a \texttt{.nota} file for record-keeping. Because minted content is public, confidential payment terms are kept out of the file.
 
 % ══════════════════════════════════════════════════════
 \section{SDK and Integration Architecture}
@@ -621,14 +778,17 @@ Kotlin & Android applications \\
 
 \subsection{Core SDK Modules}
 
-Each SDK provides four modules:
+Each SDK provides five modules:
 
 \begin{enumerate}[nosep]
-    \item \textbf{Parser:} Read and validate \texttt{.nota} schema
-    \item \textbf{Signer:} Generate cryptographic signatures
-    \item \textbf{Verifier:} Connect to on-chain verification contracts
+    \item \textbf{Container:} Read and write the \texttt{.nota} container under the strict parsing rules
+    \item \textbf{Signer:} Produce EIP-712 signatures over the content layer
+    \item \textbf{Minter:} Preflight against the gate, submit or relay the mint, and write the file once the mint is final
+    \item \textbf{Verifier:} Verify files against the registry: status, level, and canonical files
     \item \textbf{UI Components:} Plug-in components for wallet and application interfaces
 \end{enumerate}
+
+All SDKs are held to one conformance test suite of valid and deliberately malformed files, so that no two of them read the same bytes differently.
 
 \subsection{Wallet Integration}
 
@@ -637,7 +797,7 @@ Wallet providers integrate \texttt{.nota} support through the SDK, enabling:
     \item Import \texttt{.nota} files as verified contacts
     \item Display verification badges and alias names prominently
     \item Alert users to verification status changes
-    \item Generate \texttt{.nota} files for receive addresses
+    \item Mint \texttt{.nota} files for receive addresses, optionally sponsoring the transaction
 \end{itemize}
 
 This creates bank-like UX: select a contact by name, see verification confirmation before sending.
@@ -661,10 +821,10 @@ To accelerate adoption, the protocol offers financial incentives (grants up to 2
 The protocol's on-chain components follow a modular structure:
 
 \begin{itemize}[nosep]
-    \item \textbf{Core:} Registry, Verification, ValidatorManager, Governance
+    \item \textbf{Core:} Registry, ConformanceGate, Verification, ValidatorManager, Governance
     \item \textbf{Token:} NOTAToken (ERC-20), veNOTA, Staking
     \item \textbf{Economics:} FeeManager, RewardDistributor, BurnMechanism
-    \item \textbf{Dispute:} DisputeResolution, Slashing
+    \item \textbf{Dispute:} DisputeResolution, ContentReports, Slashing
 \end{itemize}
 
 \subsection{Risk Matrix}
@@ -679,6 +839,9 @@ The protocol's on-chain components follow a modular structure:
 \midrule
 Technical & Smart contract exploit & Low & Critical \\
 Technical & Validator collusion & Low & High \\
+Technical & Parser differential across SDKs & Med & Critical \\
+Content & Conforming but malicious files & High & Medium \\
+Governance & Gate or denylist capture & Low & High \\
 Economic & Insufficient validator rewards & Med & High \\
 Economic & Token price collapse & Med & Medium \\
 Adoption & Low integration rate & Med & High \\
@@ -691,6 +854,10 @@ Regulatory & Securities classification & Low & High \\
 
 \textbf{Smart Contract Security:} Multiple independent audits (3+ tier-1 firms pre-launch), bug bounty program (up to \$500K rewards), formal verification of critical contracts, emergency pause mechanisms, and insurance fund (5\% of TVL target).
 
+\textbf{File Format Security:} A single canonical byte representation with no lenient parsing; object numbers that are never reused, so an appended revision cannot shadow signed content; file identity computed over typed values and not over bytes; a shared conformance test suite and differential fuzzing across SDK implementations.
+
+\textbf{Content and Admission:} Readers distinguish registered from verified files and confirm status only against pinned registry deployments. Content reports and the denylist remove malicious files. Replacement of the Conformance Gate is timelocked, every denylist change is a public event, and a new ruleset neither invalidates existing files nor relaxes the text-safety rules.
+
 \textbf{Economic Security:} Minimum stakes make attacks expensive; graduated slashing increases cost; long unbonding periods prevent quick exit; reputation loss creates opportunity cost.
 
 \textbf{Adoption Risk:} Integration incentives, comprehensive documentation, developer bootcamps, and strategic partnerships with major wallets and exchanges.
@@ -700,8 +867,9 @@ Regulatory & Securities classification & Low & High \\
 \begin{table}[H]
 \centering
 \caption{Comparison with existing solutions.}
-\small
-\begin{tabularx}{\columnwidth}{lXXX}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llll}
 \toprule
  & \textbf{ENS} & \textbf{WalletConnect} & \textbf{Notareum} \\
 \midrule
@@ -710,8 +878,9 @@ Verification & Registry & None & Staking \\
 Human-readable & Yes & No & Yes \\
 Multi-chain & Limited & Yes & Full \\
 Portable format & No & No & Yes \\
+Mint screening & No & No & Yes \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
 Notareum complements rather than competes with existing naming services: ENS/SNS names can be integrated as metadata within \texttt{.nota} files. The protocol's competitive moats include the validator network, Global Identity Registry (first-mover advantage in alias registration), and integration ecosystem flywheel effects.
@@ -739,11 +908,16 @@ Future implementations may incorporate zero-knowledge proofs for:
     \item Proving address ownership without revealing the address
     \item Verifying transaction history without exposing details
     \item Selective disclosure of metadata to authorized parties
+    \item Private minting: proving that undisclosed content satisfies the Conformance Gate
 \end{itemize}
+
+\subsection{Format Evolution}
+
+The container reserves object types for a declarative presentation layer and for attachments, neither of which is permitted in version 1.1. Further work includes script-aware text rules that readmit the joining characters required by Persian and several Indic scripts, a commit-reveal scheme to prevent front-running of alias registration, and decentralized arbitration of content reports.
 
 \subsection{Advanced Verification}
 
-\textbf{Reputation-weighted verification} builds validator influence over time: $\text{Rep}_i = f(\text{Accuracy}, \text{Uptime}, \text{Stake Duration}, \text{Community Rating})$.
+\textbf{Reputation-weighted verification} builds validator influence over time as a function of accuracy, uptime, stake duration, and community rating: $\text{Rep}_i = f(A_i, U_i, D_i, R_i)$.
 
 \textbf{Specialized validator pools} for different resource types (smart contract specialists, NFT experts, enterprise/compliance validators, DeFi protocol specialists).
 
@@ -761,7 +935,7 @@ Progressive decentralization over three phases: Foundation leadership (Year~1), 
 
 Blockchain technology promises financial sovereignty, censorship resistance, and permissionless innovation. Yet its fundamental usability challenges, particularly around securely sharing and verifying blockchain resources, limit mainstream adoption.
 
-The Notareum Protocol addresses this critical gap through a comprehensive solution: the \texttt{.nota} file format establishes a universal standard for blockchain resource sharing; a decentralized verification engine creates a trust layer through economically incentivized validators; and comprehensive SDKs reduce integration friction for ecosystem-wide adoption.
+The Notareum Protocol addresses this critical gap through a comprehensive solution: the \texttt{.nota} container establishes a universal, unambiguous file type for blockchain resource sharing; minting through the Conformance Gate places every file on the registry at creation and screens its content on-chain; social verification, by a decentralized engine of economically incentivized validators, adds the trust layer above that; and comprehensive SDKs reduce integration friction for ecosystem-wide adoption.
 
 The protocol's cryptoeconomic design, combining goal-oriented token distribution with adaptive burning mechanics, ensures long-term sustainability and value alignment across all stakeholders. Security analysis demonstrates that the staking-based consensus achieves negligible failure probability ($P_{\text{fail}} < 10^{-19}$ for 15 validators) while maintaining economic incentive compatibility.
 
@@ -772,7 +946,7 @@ We invite validators, developers, integrators, and institutions to join in build
 % ══════════════════════════════════════════════════════
 \bibliographystyle{plainnat}
 
-\begin{thebibliography}{15}
+\begin{thebibliography}{22}
 
 \bibitem[Nakamoto(2008)]{nakamoto2008}
 Nakamoto, S. (2008).
@@ -844,6 +1018,41 @@ Chainlink (2020).
 Zohar, A. (2015).
 \newblock Bitcoin: Under the Hood.
 \newblock \textit{Communications of the ACM}, 58(9):104--113.
+
+\bibitem[ISO(2008)]{iso32000}
+International Organization for Standardization (2008).
+\newblock Document Management --- Portable Document Format --- Part 1: PDF 1.7.
+\newblock \textit{ISO 32000-1:2008}.
+
+\bibitem[Boutell(1997)]{boutell1997}
+Boutell, T. (1997).
+\newblock PNG (Portable Network Graphics) Specification Version 1.0.
+\newblock \textit{RFC 2083}, IETF.
+
+\bibitem[Rundgren et~al.(2020)]{rundgren2020}
+Rundgren, A., Jordan, B., and Erdtman, S. (2020).
+\newblock JSON Canonicalization Scheme (JCS).
+\newblock \textit{RFC 8785}, IETF.
+
+\bibitem[Bloemen et~al.(2017)]{eip712}
+Bloemen, R., Logvinov, L., and Evans, J. (2017).
+\newblock EIP-712: Typed Structured Data Hashing and Signing.
+\newblock \textit{Ethereum Improvement Proposals}.
+
+\bibitem[Mladenov et~al.(2019)]{mladenov2019}
+Mladenov, V., Mainka, C., Meyer zu Selhausen, K., Grothe, M., and Schwenk, J. (2019).
+\newblock 1 Trillion Dollar Refund: How To Spoof PDF Signatures.
+\newblock \textit{ACM SIGSAC Conference on Computer and Communications Security}.
+
+\bibitem[Mainka et~al.(2021)]{mainka2021}
+Mainka, C., Mladenov, V., and Rohlmann, S. (2021).
+\newblock Shadow Attacks: Hiding and Replacing Content in Signed PDFs.
+\newblock \textit{Network and Distributed System Security Symposium}.
+
+\bibitem[Boucher and Anderson(2023)]{boucher2023}
+Boucher, N. and Anderson, R. (2023).
+\newblock Trojan Source: Invisible Vulnerabilities.
+\newblock \textit{USENIX Security Symposium}.
 
 \end{thebibliography}
 
