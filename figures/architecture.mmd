@@ -6,33 +6,30 @@ flowchart TD
     end
 
     subgraph protocol ["Notareum Protocol Layer"]
-        nota[".nota File Format\n(Universal Transfer Interface)"]
-        sdk["SDK Layer\n(JS, Python, Rust, Go, Swift, Kotlin)"]
-        engine["Verification Engine"]
-        registry["Global Identity\nRegistry"]
+        nota[".nota Container<br/>(Universal Transfer Interface)"]
+        sdk["SDK Layer<br/>(JS, Python, Rust, Go, Swift, Kotlin)"]
+        engine["Verification Engine<br/>(Social Verification)"]
+        gate["Conformance Gate"]
+        registry["Global Identity<br/>Registry"]
     end
 
     subgraph consensus ["Consensus Layer"]
-        validators["Validator Network\n(Staked Nodes)"]
-        governance["Governance\n(veNOTA Voting)"]
-        disputes["Dispute\nResolution"]
+        governance["Governance<br/>(veNOTA Voting)"]
+        disputes["Disputes and<br/>Content Reports"]
+        validators["Validator Network<br/>(Staked Nodes)"]
     end
 
-    subgraph chains ["Blockchain Networks"]
-        evm["EVM Chains\n(ETH, Polygon, Arbitrum)"]
-        bitcoin["Bitcoin"]
-        solana["Solana"]
-        cosmos["Cosmos\nEcosystem"]
-    end
+    chains["Blockchain Networks<br/>EVM chains, Bitcoin, Solana, Cosmos ecosystem"]
 
     wallets -->|"create/import"| nota
     exchanges -->|"verify deposits"| nota
     dapps -->|"contract refs"| nota
     nota -->|"parse/sign"| sdk
-    sdk -->|"submit"| engine
-    engine -->|"assign"| validators
-    validators -->|"attest"| engine
-    engine -->|"register"| registry
+    sdk -->|"request social verification"| engine
+    sdk -->|"mint"| gate
+    gate -->|"admit"| registry
+    engine -->|"status"| registry
     governance -->|"parameters"| engine
     disputes -->|"resolve"| validators
-    engine -->|"on-chain proofs"| chains
+    engine <-->|"requests, attestations"| validators
+    validators -->|"check resources"| chains

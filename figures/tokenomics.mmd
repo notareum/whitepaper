@@ -1,27 +1,15 @@
-flowchart LR
-    subgraph supply ["Token Supply Dynamics"]
-        direction TB
-        mint["Goal-Oriented\nMinting"]
-        burn["Multi-Faceted\nBurning"]
-        lock["Governance\nLocking (veNOTA)"]
-    end
+flowchart TB
+    kpis["<b>Minting KPIs</b><br/>Verified Resources (35%)<br/>Active Validators (25%)<br/>SDK Integrations (20%)<br/>Transaction Volume (15%)<br/>Governance Participation (5%)"]
+    sources["<b>Burn Sources</b><br/>Protocol Fee Burn (10-50%)<br/>Slashing Burns<br/>Alias Registration Burns"]
 
-    subgraph sources ["Burn Sources"]
-        fees["Protocol Fee\nBurn (10-50%)"]
-        slash["Slashing\nBurns"]
-        alias["Alias Registration\nBurns"]
-    end
+    mint["Goal-Oriented<br/>Minting"]
+    burn["Multi-Faceted<br/>Burning"]
+    lock["Governance Locking<br/>(veNOTA)"]
 
-    subgraph kpis ["Minting KPIs"]
-        verified["Verified Resources\n(35%)"]
-        validators["Active Validators\n(25%)"]
-        integrations["SDK Integrations\n(20%)"]
-        volume["Transaction Volume\n(15%)"]
-        gov["Governance\nParticipation (5%)"]
-    end
+    supply(["Token Supply"])
 
-    kpis -->|"achievement\nscore"| mint
-    mint -->|"adaptive\nemission"| supply
+    kpis -->|"achievement score"| mint
     sources --> burn
-    burn -->|"deflationary\npressure"| supply
-    lock -->|"reduced\ncirculating"| supply
+    mint -->|"adaptive emission"| supply
+    burn -->|"deflationary pressure"| supply
+    lock -->|"reduced circulating"| supply

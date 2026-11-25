@@ -1,38 +1,30 @@
 sequenceDiagram
-    participant U as User
+    participant U as Issuer
     participant SDK as Notareum SDK
-    participant SC as Smart Contract
-    participant VP as Validator Pool
-    participant V1 as Validator 1
-    participant V2 as Validator 2
-    participant V3 as Validator 3
-    participant GIR as Global Identity Registry
+    participant R as Registry
+    participant G as Conformance Gate
+    participant VE as Verification Engine
+    participant V as Validators
 
-    U->>SDK: Create .nota file
-    SDK->>SDK: Sign with private key
-    U->>SC: Submit for verification + stake NOTA fee
-    SC->>VP: Select validators (stake-weighted)
-    VP->>V1: Assign verification task
-    VP->>V2: Assign verification task
-    VP->>V3: Assign verification task
+    U->>SDK: Compose content
+    SDK->>G: Preflight check (free, off-chain call)
+    U->>SDK: Sign content (EIP-712)
+    SDK->>R: mint(content, metadata, signature)
+    R->>G: Format, safety rules, signature, denylist
+    G-->>R: Pass + control proof
+    R->>R: Write record (REGISTERED)
+    R-->>SDK: NotaMinted event
+    SDK-->>U: Write .nota file with receipt
 
-    par Independent Verification
-        V1->>V1: Verify signature
-        V1->>V1: Check on-chain resource
-        V1->>SC: Submit attestation (VALID)
-    and
-        V2->>V2: Verify signature
-        V2->>V2: Check on-chain resource
-        V2->>SC: Submit attestation (VALID)
-    and
-        V3->>V3: Verify signature
-        V3->>V3: Check on-chain resource
-        V3->>SC: Submit attestation (VALID)
+    Note over U,V: The file now exists and is on the registry. Social verification, below, is optional.
+
+    U->>VE: Request social verification + NOTA fee
+    VE->>R: Status PENDING
+    par Independent checks by each validator
+        V->>V: Existence, control, identity, safety
+        V->>VE: Submit attestation
     end
-
-    SC->>SC: Check quorum (≥67% weighted)
-    SC->>GIR: Register verified resource
-    SC->>V1: Distribute rewards
-    SC->>V2: Distribute rewards
-    SC->>V3: Distribute rewards
-    SC-->>U: Verification confirmed
+    VE->>VE: Check quorum and threshold
+    VE->>R: Status VERIFIED (socially verified), canonical
+    VE->>V: Distribute fee
+    VE-->>U: Socially verified

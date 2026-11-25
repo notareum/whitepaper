@@ -1,13 +1,16 @@
 stateDiagram-v2
-    [*] --> Created: User creates .nota file
-    Created --> Signed: Sign with private key
-    Signed --> Submitted: Pay NOTA fee
-    Submitted --> Pending: Validators assigned
-    Pending --> Verified: Consensus reached (≥67%)
-    Pending --> Disputed: Conflicting claims
-    Verified --> Revoked: Owner/governance action
-    Disputed --> Verified: Dispute resolved (valid)
-    Disputed --> Rejected: Dispute resolved (invalid)
+    direction TB
+    state "Socially verified" as Verified
+    [*] --> Draft: Compose and sign content
+    Draft --> Registered: Mint passes Conformance Gate
+    Draft --> [*]: Gate rejects, no file created
+    Registered --> Pending: Request social verification
+    Pending --> Verified: Quorum approves
+    Pending --> Registered: Quorum rejects
+    Verified --> Disputed: Content report
+    Disputed --> Verified: Report rejected
+    Disputed --> Revoked: Report upheld
+    Verified --> Superseded: Successor verified
+    Verified --> Revoked: Issuer revokes
     Revoked --> [*]
-    Rejected --> [*]
-    Verified --> [*]
+    Superseded --> [*]
