@@ -687,7 +687,7 @@ A percentage $p \in [0,1]$ of all protocol fees is burned. The burn percentage s
 
 \subsubsection{Slashing Burns}
 
-Slashed tokens from malicious validators are burned permanently: false verification (50\% of stake), repeated offenses (100\%), collusion (all involved stakes).
+Slashed tokens from malicious validators are burned permanently. A false verification costs a validator 25\% to 75\% of its stake, depending on its tier (Table~\ref{tab:validator-tiers}). For repeated offenses, governance may raise the effective slash rate up to 100\%. For collusion, the stakes of all involved validators are subject to a full slash through a separate governance action.
 
 \subsubsection{Adaptive Burning Framework}
 
