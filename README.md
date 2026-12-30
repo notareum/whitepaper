@@ -16,12 +16,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/current-v1.1-blue" alt="Current version: v1.1" />
+  <img src="https://img.shields.io/badge/current-v1.1.1-blue" alt="Current version: v1.1.1" />
   <img src="https://img.shields.io/badge/built%20with-LaTeX-008080?logo=latex" alt="Built with LaTeX" />
 </p>
 
 <p align="center">
-  <a href="./notareum.v1.1.pdf">Read v1.1 (PDF)</a> ·
+  <a href="./notareum.v1.1.1.pdf">Read v1.1.1 (PDF)</a> ·
   <a href="./notareum.v1.0.pdf">Read v1.0 (PDF)</a> ·
   <a href="https://notareum.com/whitepaper">Public page</a> ·
   <a href="https://github.com/notareum/protocol">Protocol spec</a>
@@ -39,12 +39,13 @@ It explains and argues; it does not specify. The exact rules live in the [protoc
 
 | Version | Date | File | Pages | Summary |
 | --- | --- | --- | --- | --- |
+| **1.1.1** | December 2026 | [`notareum.v1.1.1.pdf`](./notareum.v1.1.1.pdf) | 15 | A correction. The "Slashing Burns" paragraph gave a flat 50% slash for a false verification. It now gives 25% to 75% by tier, as the specification and the paper's own tier table do, and says that a full slash for repeated offenses or collusion takes a governance decision. |
 | **1.1** | November 2026 | [`notareum.v1.1.pdf`](./notareum.v1.1.pdf) | 15 | The `.nota` file becomes a binary container modelled on PDF's architecture. A file is created by minting it through an on-chain Conformance Gate, so every file is registered from the moment it exists. Validator consensus becomes the optional second stage, social verification. Adds content reports. |
 | **1.0** | February 2026 | [`notareum.v1.0.pdf`](./notareum.v1.0.pdf) | 10 | The original paper. A `.nota` file is a signed JSON document that can be registered and then verified. |
 
-Released PDFs are kept under their version number and never overwritten. `main.pdf` is the latest build of `main.tex`, and today it is identical to v1.1.
+Released PDFs are kept under their version number and never overwritten. A third number marks a correction to the paper that does not come from a change to the protocol. `main.pdf` is the latest build of `main.tex`, and today it is identical to v1.1.1.
 
-## Contents of v1.1
+## Contents of v1.1.1
 
 1. **Introduction.** Background, the foundational vision, contributions, and what changed in version 1.1.
 2. **The `.nota` File Format.** Design principles, the container structure, the content layer, signature and file identity, resource types, and what a reader may conclude from a file.
@@ -63,6 +64,7 @@ Released PDFs are kept under their version number and never overwritten. `main.p
 whitepaper/
 ├── main.tex                    The paper. One file, two-column article class.
 ├── main.pdf                    Latest build of main.tex
+├── notareum.v1.1.1.pdf         Released version 1.1.1
 ├── notareum.v1.1.pdf           Released version 1.1
 ├── notareum.v1.0.pdf           Released version 1.0
 └── figures/
