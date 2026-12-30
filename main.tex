@@ -60,7 +60,7 @@
 % ── Header/Footer ──
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textit{Notareum Protocol --- Whitepaper v1.1}}
+\fancyhead[L]{\small\textit{Notareum Protocol --- Whitepaper v1.1.1}}
 \fancyhead[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -83,7 +83,7 @@ Blockchain Resource Sharing}
 {\small\texttt{research@notareum.com}}
 
 \vspace{8pt}
-{\small Version 1.1 --- November 2026}
+{\small Version 1.1.1 --- December 2026}
 
 \vspace{4pt}
 {\small\textit{Working Paper --- Subject to Revision}}
@@ -158,6 +158,8 @@ Version 1.1 revises the protocol's workflow in two respects:
 \end{enumerate}
 
 Verification consequently has two stages. \textit{Registry verification} is automatic and applies to every file: the content passed the gate, and anyone can confirm the file against the registry. Verification by the engine's staked validators, the only kind in version 1.0, becomes the optional second stage and is called \textit{social verification} (Section~\ref{sec:verification}). Its levels, the validator tiers, and the token economics of version 1.0 are unchanged.
+
+Version 1.1.1 is a correction to this paper. Section~\ref{sec:slashing-burns} now states the slashing rules as the protocol specification defines them. The protocol itself is unchanged.
 
 % ══════════════════════════════════════════════════════
 \section{The \texttt{.nota} File Format}
@@ -686,6 +688,7 @@ A multi-faceted burning mechanism counterbalances minting:
 A percentage $p \in [0,1]$ of all protocol fees is burned. The burn percentage scales with maturity: Year~1: $p = 0.10$; Year~2: $p = 0.25$; Year~3+: $p = 0.50$ (governance-adjustable).
 
 \subsubsection{Slashing Burns}
+\label{sec:slashing-burns}
 
 Slashed tokens from malicious validators are burned permanently. A false verification costs a validator 25\% to 75\% of its stake, depending on its tier (Table~\ref{tab:validator-tiers}). For repeated offenses, governance may raise the effective slash rate up to 100\%. For collusion, the stakes of all involved validators are subject to a full slash through a separate governance action.
 
