@@ -18,7 +18,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/current-v1.1-blue" alt="Current version: v1.1" />
   <img src="https://img.shields.io/badge/built%20with-LaTeX-008080?logo=latex" alt="Built with LaTeX" />
-  <img src="https://img.shields.io/badge/repository-private-lightgrey" alt="Private repository" />
 </p>
 
 <p align="center">
